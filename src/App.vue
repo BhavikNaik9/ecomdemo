@@ -1,9 +1,12 @@
 <script setup>
 import AppHeader from './components/AppHeader.vue'
+import LoginModal from './components/LoginModal.vue'
+import { auth } from './store/auth'
 </script>
 
 <template>
   <div class="app-shell">
+    <LoginModal v-if="!auth.isLoggedIn.value" />
     <AppHeader />
     <main>
       <RouterView />
